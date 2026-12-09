@@ -31,7 +31,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.pneumono.gravestones.Gravestones;
 import net.pneumono.gravestones.block.*;
 import net.pneumono.gravestones.networking.UpdateGravestoneC2SPayload;
-import net.pneumono.pneumonocore.config_api.registry.ServerConfigCommandRegistry;
 
 import java.util.List;
 import java.util.function.Function;
@@ -135,8 +134,6 @@ public class GravestonesRegistry {
     }
 
     public static void registerModContent() {
-        ServerConfigCommandRegistry.registerServerConfigCommand(Gravestones.MOD_ID, "gravestonesconfig");
-
         FabricDefaultAttributeRegistry.register(GRAVESTONE_SKELETON_ENTITY_TYPE,
                 GravestoneSkeletonEntity.createAttributes()
         );
