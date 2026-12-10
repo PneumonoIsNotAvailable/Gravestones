@@ -3,6 +3,7 @@ package net.pneumono.gravestones.content;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -362,7 +363,7 @@ public class AestheticGravestoneEditScreen extends Screen {
         /*context.pose().scale(7.0F, 7.0F, 1.0F);
         *///?}
         context.blit(
-                /*? if >=26.4 {*/GuiPipeline.TEXTURED/*?} else if >=1.21.6 {*//*RenderPipelines.GUI_TEXTURED*//*?} else if >=1.21.2 {*//*RenderType::guiTextured*//*?}*/,
+                /*? if >=26.4 {*/GuiPipeline.TEXTURED,/*?} else if >=1.21.6 {*//*RenderPipelines.GUI_TEXTURED,*//*?} else if >=1.21.2 {*//*RenderType::guiTextured,*//*?}*/
                 this.texture,
                 -8, -8,
                 0.0F, 0.0F,

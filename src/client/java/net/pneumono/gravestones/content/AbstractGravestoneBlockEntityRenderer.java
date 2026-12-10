@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
@@ -47,7 +48,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.Nullable;
 //?} else {
 /*import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -110,8 +110,8 @@ public abstract class AbstractGravestoneBlockEntityRenderer<T extends AbstractGr
         *///?}
     }
 
-    public static int getDarkColor(SignText text) {
-        DyeColor color = text.getColor();
+    public static int getDarkColor(SignText signText) {
+        DyeColor color = signText.getColor();
         //? if >=26.4 {
         return AbstractSignRenderer.DARK_TEXT_COLORS.pick(color);
         //?} else if >=1.21.4 {
