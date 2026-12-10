@@ -146,8 +146,8 @@ public class GravestonesRegistry {
         //?} else {
         /*ArgumentTypeRegistry.registerArgumentType(
                 Gravestones.id("deaths"),
-                DeathArgumentType.class,
-                SingletonArgumentInfo.contextFree(DeathArgumentType::new)
+                DeathArgument.class,
+                SingletonArgumentInfo.contextFree(DeathArgument::new)
         );
         *///?}
 
