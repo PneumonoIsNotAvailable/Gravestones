@@ -25,7 +25,13 @@ public class GravestonePlacement extends GravestoneManager {
 
         DimensionType dimension = level.dimensionType();
         BlockPos pos = deathPos.pos().atY(
-                Mth.clamp(deathPos.pos().getY(), dimension.minY(), dimension.minY() + dimension.height())
+                //? if >=26.4 {
+                Math.clamp(
+                //?} else {
+                /*Mth.clamp(
+                *///?}
+                        deathPos.pos().getY(), dimension.minY(), dimension.minY() + dimension.height()
+                )
         );
 
         double bestCost = Double.MAX_VALUE;
@@ -72,7 +78,13 @@ public class GravestonePlacement extends GravestoneManager {
     public static GlobalPos getPlacementPos(ServerLevel level, GlobalPos deathPos) {
         DimensionType dimension = level.dimensionType();
         GlobalPos clampedDeathPos = VersionUtil.createGlobalPos(deathPos.dimension(), deathPos.pos().atY(
-                Mth.clamp(deathPos.pos().getY(), dimension.minY(), dimension.minY() + dimension.height())
+                //? if >=26.4 {
+                Math.clamp(
+                //?} else {
+                /*Mth.clamp(
+                *///?}
+                        deathPos.pos().getY(), dimension.minY(), dimension.minY() + dimension.height()
+                )
         ));
         GlobalPos validPos = getNewRedirectableValidPos(level, clampedDeathPos);
 

@@ -26,6 +26,9 @@ import net.pneumono.gravestones.multiversion.VersionUtil;
 import java.util.List;
 import java.util.UUID;
 
+//? if >=26.4
+import net.minecraft.commands.CommandPermissionLevels;
+
 //? if >=1.21.11
 import net.minecraft.commands.Commands;
 
@@ -36,7 +39,7 @@ public class GravestonesCommands {
     public static void registerCommands() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(literal("gravestones")
-                        .requires(/*? if >=1.21.11 {*/Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)/*?} else {*//*source -> source.hasPermission(4)*//*?}*/)
+                        .requires(/*? if >=26.4 {*/Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)/*?} else if >=1.21.11 {*//*Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)*//*?} else {*//*source -> source.hasPermission(4)*//*?}*/)
                         .then(literal("getdata")
                                 .then(literal("gravestone")
                                         .then(argument("position", BlockPosArgument.blockPos())
@@ -93,11 +96,11 @@ public class GravestonesCommands {
                         )
                         .then(literal("deaths")
                                 .then(literal("view")
-                                        .then(argument("death", DeathArgumentType.death())
+                                        .then(argument("death", DeathArgument.death())
                                                 .executes(context -> {
                                                     CommandSourceStack source = context.getSource();
 
-                                                    CompoundTag nbt = DeathArgumentType.getDeath(context, "death");
+                                                    CompoundTag nbt = DeathArgument.getDeath(context, "death");
 
                                                     source.sendSuccess(() -> Component.translatable("commands.gravestones.deaths.view", NbtUtils.toPrettyComponent(VersionUtil.getCompoundOrEmpty(nbt, "contents"))), false);
                                                     return 1;
@@ -105,12 +108,12 @@ public class GravestonesCommands {
                                         )
                                 )
                                 .then(literal("recover")
-                                        .then(argument("death", DeathArgumentType.death())
-                                                .executes(context -> recoverDeath(context, DeathArgumentType.getDeath(context, "death"), context.getSource().getPlayerOrException()))
+                                        .then(argument("death", DeathArgument.death())
+                                                .executes(context -> recoverDeath(context, DeathArgument.getDeath(context, "death"), context.getSource().getPlayerOrException()))
                                                 .then(argument("player", EntityArgument.player())
                                                         .executes(context -> recoverDeath(
                                                                 context,
-                                                                DeathArgumentType.getDeath(context, "death"),
+                                                                DeathArgument.getDeath(context, "death"),
                                                                 EntityArgument.getPlayer(context, "player")
                                                         ))
                                                 )

@@ -97,6 +97,30 @@ public abstract class AbstractGravestoneBlockEntityRenderer<T extends AbstractGr
         //?}
     }
 
+    public static int getTextColor(SignText text) {
+        DyeColor color = text.getColor();
+        return getTextColor(color);
+    }
+
+    public static int getTextColor(DyeColor color) {
+        //? if >=26.4 {
+        return AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(color);
+        //?} else {
+        /*return color.getTextColor();
+        *///?}
+    }
+
+    public static int getDarkColor(SignText text) {
+        DyeColor color = text.getColor();
+        //? if >=26.4 {
+        return AbstractSignRenderer.DARK_TEXT_COLORS.pick(color);
+        //?} else if >=1.21.4 {
+        /*return AbstractSignRenderer.getDarkColor(signText);
+        *///?} else {
+        /*return SignRenderer.getDarkColor(signText);
+        *///?}
+    }
+
     @Override
     //? if >=1.21.9 {
     public void submit(U state, PoseStack poseStack, SubmitNodeCollector queue, CameraRenderState cameraState) {
@@ -149,7 +173,7 @@ public abstract class AbstractGravestoneBlockEntityRenderer<T extends AbstractGr
         poseStack.scale(TEXT_SCALE, TEXT_SCALE, TEXT_SCALE);
 
         SignText signText = getSignText(info);
-        int textColor = /*? if >=1.21.4 {*/AbstractSignRenderer.getDarkColor(signText)/*?} else {*//*SignRenderer.getDarkColor(signText)*//*?}*/;
+        int textColor = getDarkColor(signText);
         FormattedCharSequence[] orderedTexts = signText.getRenderMessages(Minecraft.getInstance().isTextFilteringEnabled(), (text) -> {
             List<FormattedCharSequence> list = this.font.split(text, 120);
             return list.isEmpty() ? FormattedCharSequence.EMPTY : list.get(0);
@@ -158,7 +182,7 @@ public abstract class AbstractGravestoneBlockEntityRenderer<T extends AbstractGr
         boolean renderOutline;
         int finalLight;
         if (signText.hasGlowingText()) {
-            color = signText.getColor().getTextColor();
+            color = getTextColor(signText);
             renderOutline = isOutlineVisible(
                     info./*? if >=1.21.9 {*/getPos/*?} else {*//*getBlockPos*//*?}*/(),
                     color
@@ -218,7 +242,7 @@ public abstract class AbstractGravestoneBlockEntityRenderer<T extends AbstractGr
 
     private static boolean isOutlineVisible(BlockPos pos, int color) {
         //? if >=1.21.9 {
-        return color == DyeColor.BLACK.getTextColor() || AbstractSignRenderer.isOutlineVisible(pos);
+        return color == getTextColor(DyeColor.BLACK) || AbstractSignRenderer.isOutlineVisible(pos);
         //?} else if >=1.21.4 {
         /*return AbstractSignRenderer.isOutlineVisible(pos, color);
         *///?} else {

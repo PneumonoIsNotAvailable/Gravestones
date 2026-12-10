@@ -65,9 +65,13 @@ public class AestheticGravestoneBlockEntity extends AbstractGravestoneBlockEntit
     private UUID editor;
     private SignText text = createText();
     private boolean waxed;
+    //? if >=26.3
+    private boolean allowOpFeatures;
 
     public AestheticGravestoneBlockEntity(BlockPos pos, BlockState state) {
         super(GravestonesRegistry.AESTHETIC_GRAVESTONE_ENTITY, pos, state);
+        //? if >=26.3
+        this.allowOpFeatures = false;
     }
 
     protected SignText createText() {
@@ -82,6 +86,11 @@ public class AestheticGravestoneBlockEntity extends AbstractGravestoneBlockEntit
     @Override
     public void saveAdditional(ValueOutput view) {
         super.saveAdditional(view);
+        //? if >=26.3 {
+        if (this.allowOpFeatures) {
+            view.putBoolean("allow_op_features", true);
+        }
+        //?}
         if (!this.headStack.isEmpty()) {
             view.store("head", ItemStack.CODEC, this.headStack);
         }
@@ -100,6 +109,8 @@ public class AestheticGravestoneBlockEntity extends AbstractGravestoneBlockEntit
     @Override
     public void loadAdditional(ValueInput view) {
         super.loadAdditional(view);
+        //? if >=26.3
+        this.allowOpFeatures = view.getBooleanOr("allow_op_features", false);
         this.headStack = view.read("head", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         this.text = view.read(
                 "text",
@@ -186,6 +197,10 @@ public class AestheticGravestoneBlockEntity extends AbstractGravestoneBlockEntit
     *///?}
 
     private SignText parseLines(SignText signText) {
+        //? if >=26.3 {
+        if (!this.allowOpFeatures) return signText;
+        //?}
+
         for (int i = 0; i < 4; ++i) {
             //? if >=26.3 {
             Component text = this.parseLine(signText.getMessages(false).get(i));
@@ -256,20 +271,51 @@ public class AestheticGravestoneBlockEntity extends AbstractGravestoneBlockEntit
 
         for (Component text : this.getText().getMessages(player.isTextFilteringEnabled())) {
             Style style = text.getStyle();
-            //? if >=1.21.5 {
-            if (style.getClickEvent() instanceof ClickEvent.RunCommand clickEvent) {
+            //? if >=26.3 {
+            switch (style.getClickEvent()) {
+                case ClickEvent.RunCommand command:
+                    if (this.allowOpFeatures) {
+                        level.getServer().getCommands().performPrefixedCommand(createCommandSource(player, level, pos), command.command());
+                    }
+
+                    hasRunCommand = true;
+                    break;
+                case ClickEvent.ShowDialog dialog:
+                    if (this.allowOpFeatures) {
+                        player.openDialog(dialog.dialog());
+                    }
+
+                    hasRunCommand = true;
+                    break;
+                case ClickEvent.Custom custom:
+                    if (this.allowOpFeatures) {
+                        level.getServer().handleCustomClickAction(custom.id(), custom.payload());
+                    }
+
+                    hasRunCommand = true;
+                case null:
+                default:
+            }
+            //?} else if >=1.21.5 {
+            /*if (style.getClickEvent() instanceof ClickEvent.RunCommand clickEvent) {
                 String value = clickEvent.command();
-            //?} else {
-            /*ClickEvent clickEvent = style.getClickEvent();
-            if (clickEvent != null && clickEvent.getAction() == ClickEvent.Action.RUN_COMMAND) {
-                String value = clickEvent.getValue();
-            *///?}
                 Commands manager = Objects.requireNonNull(player.level().getServer()).getCommands();
                 CommandSourceStack commandSource = createCommandSource(player, level, pos);
                 String command = value.startsWith("/") ? value.substring(1) : value;
                 manager.performCommand(manager.getDispatcher().parse(command, commandSource), command);
                 hasRunCommand = true;
             }
+            *///?} else {
+            /*ClickEvent clickEvent = style.getClickEvent();
+            if (clickEvent != null && clickEvent.getAction() == ClickEvent.Action.RUN_COMMAND) {
+                String value = clickEvent.getValue();
+                Commands manager = Objects.requireNonNull(player.level().getServer()).getCommands();
+                CommandSourceStack commandSource = createCommandSource(player, level, pos);
+                String command = value.startsWith("/") ? value.substring(1) : value;
+                manager.performCommand(manager.getDispatcher().parse(command, commandSource), command);
+                hasRunCommand = true;
+            }
+            *///?}
         }
 
         return hasRunCommand;

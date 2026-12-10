@@ -1,11 +1,9 @@
 package net.pneumono.gravestones.content;
 
-import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,6 +34,11 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+//? if <26.4 {
+/*import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
+import net.minecraft.commands.synchronization.SingletonArgumentInfo;
+*///?}
 
 //? if >=26.1 {
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -138,11 +141,15 @@ public class GravestonesRegistry {
                 GravestoneSkeletonEntity.createAttributes()
         );
 
-        ArgumentTypeRegistry.registerArgumentType(
+        //? if >=26.4 {
+        Registry.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE, Gravestones.id("deaths"), DeathArgument.TYPE);
+        //?} else {
+        /*ArgumentTypeRegistry.registerArgumentType(
                 Gravestones.id("deaths"),
                 DeathArgumentType.class,
                 SingletonArgumentInfo.contextFree(DeathArgumentType::new)
         );
+        *///?}
 
         //? if >=26.1 {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {

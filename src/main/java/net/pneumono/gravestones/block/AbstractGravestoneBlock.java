@@ -56,7 +56,7 @@ public abstract class AbstractGravestoneBlock extends BaseEntityBlock implements
     *///?}
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(/*? if <26.4 {*//*false*//*?}*/) : super.getFluidState(state);
     }
 
     @Override

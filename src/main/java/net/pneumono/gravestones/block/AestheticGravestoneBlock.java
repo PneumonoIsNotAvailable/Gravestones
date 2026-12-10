@@ -217,7 +217,9 @@ public class AestheticGravestoneBlock extends AbstractGravestoneBlock {
         if (!(level.getBlockEntity(pos) instanceof AestheticGravestoneBlockEntity blockEntity)) return InteractionResult.PASS;
 
         if (level.isClientSide()) {
-            Util.pauseInIde(new IllegalStateException("Expected to only call this on server"));
+            /*? if >=26.4 {*/DevUtil/*?} else {*//*Util*//*?}*/.pauseInIde(
+                    new IllegalStateException("Expected to only call this on server")
+            );
         }
 
         ItemStack headStack = blockEntity.getHeadStack();
