@@ -3,7 +3,6 @@ package net.pneumono.gravestones.content;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -35,6 +34,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 
 //? if >=1.21.9 {
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 //?} else {
 /*import org.lwjgl.glfw.GLFW;
